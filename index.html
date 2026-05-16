@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>گزارش استراتژیک کاف‌کافی | علی خداکرمی</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Vazirmatn:wght@300;400;700;900&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-gold: #D4AF37;
+            --deep-coffee: #1A120D;
+            --soft-white: #FDFCFB;
+            --transition-smooth: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        body {
+            font-family: 'Vazirmatn', sans-serif;
+            background-color: #f8f5f2;
+            color: var(--deep-coffee);
+            overflow-x: hidden;
+        }
+
+        .font-lalezar { font-family: 'Lalezar', cursive; }
+
+        .blend-card {
+            transition: var(--transition-smooth);
+            cursor: pointer;
+            position: relative;
+            z-index: 1;
+        }
+
+        .blend-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+        }
+
+        .blend-card::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 1.5rem;
+            border: 2px solid transparent;
+            transition: var(--transition-smooth);
+            z-index: -1;
+        }
+
+        .blend-card.active {
+            background: var(--deep-coffee);
+            color: white;
+            box-shadow: 0 15px 30px rgba(26, 18, 13, 0.2);
+        }
+
+        .blend-card.active::after {
+            border-color: var(--primary-gold);
+            transform: scale(1.05);
+            opacity: 1;
+        }
+
+        #main-content {
+            transition: opacity 0.4s ease, transform 0.4s ease;
+        }
+
+        .content-exit {
+            opacity: 0;
+            transform: translateY(10px);
+        }
+
+        .content-enter {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+
+        .chart-container {
+            position: relative;
+            height: 320px;
+            width: 100%;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 5px; }
+        ::-webkit-scrollbar-track { background: #f1f1f1; }
+        ::-webkit-scrollbar-thumb { background: var(--primary-gold); border-radius: 10px; }
+    </style>
+</head>
+<body class="antialiased">
+
+    <header class="relative bg-[#1A120D] text-white py-16 px-6 border-b-8 border-[#D4AF37]">
+        <div class="absolute inset-0 opacity-20 bg-[url('https://www.transparenttextures.com/patterns/dark-matter.png')]"></div>
+        <div class="container mx-auto relative z-10">
+            <div class="flex flex-col md:flex-row justify-between items-end gap-6">
+                <div>
+                    <div class="flex items-center gap-3 mb-4">
+                        <span class="h-[2px] w-12 bg-[#D4AF37]"></span>
+                        <span class="text-[#D4AF37] uppercase tracking-[0.3em] text-xs font-bold">Strategic Product Report</span>
+                    </div>
+                    <h1 class="text-6xl md:text-8xl font-lalezar text-white leading-none">کاف کافی</h1>
+                    <p class="text-xl text-gray-400 mt-4 font-light max-w-xl">بازخوانی هویت قهوه بر اساس اساطیر شاهنامه؛ یک پژوهش بصری و استراتژیک</p>
+                </div>
+                <div class="text-right border-r-2 border-white/10 pr-6">
+                    <p class="text-[10px] text-[#D4AF37] uppercase tracking-widest mb-1">Lead Researcher</p>
+                    <p class="text-2xl font-bold tracking-tight">علی خداکرمی</p>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="container mx-auto px-4 -mt-10 pb-24">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-16" id="selectors">
+            <!-- 100 Robusta -->
+            <div onclick="selectBlend('robusta100')" id="card-robusta100" class="blend-card active bg-white p-8 rounded-[2rem] shadow-lg flex flex-col items-center text-center">
+                <div class="w-16 h-16 rounded-2xl bg-red-50 flex items-center justify-center mb-4 transition-transform duration-500 group-hover:scale-110">
+                    <i class="ph-fill ph-lightning text-3xl text-red-600"></i>
+                </div>
+                <span class="font-lalezar text-2xl mb-1">۱۰۰٪ روبوستا</span>
+                <span class="text-[10px] uppercase tracking-widest opacity-50">Power Essence</span>
+            </div>
+
+            <!-- 70/30 -->
+            <div onclick="selectBlend('robusta70')" id="card-robusta70" class="blend-card bg-white p-8 rounded-[2rem] shadow-lg flex flex-col items-center text-center">
+                <div class="w-16 h-16 rounded-2xl bg-orange-50 flex items-center justify-center mb-4">
+                    <i class="ph-fill ph-shield-checkered text-3xl text-orange-700"></i>
+                </div>
+                <span class="font-lalezar text-2xl mb-1">۷۰/۳۰ ترکیب</span>
+                <span class="text-[10px] uppercase tracking-widest opacity-50">Shield & Focus</span>
+            </div>
+
+            <!-- 50/50 -->
+            <div onclick="selectBlend('blend5050')" id="card-blend5050" class="blend-card bg-white p-8 rounded-[2rem] shadow-lg flex flex-col items-center text-center">
+                <div class="w-16 h-16 rounded-2xl bg-emerald-50 flex items-center justify-center mb-4">
+                    <i class="ph-fill ph-scales text-3xl text-emerald-700"></i>
+                </div>
+                <span class="font-lalezar text-2xl mb-1">۵۰/۵۰ متوازن</span>
+                <span class="text-[10px] uppercase tracking-widest opacity-50">Harmony Flow</span>
+            </div>
+
+            <!-- 100 Arabica -->
+            <div onclick="selectBlend('arabica100')" id="card-arabica100" class="blend-card bg-white p-8 rounded-[2rem] shadow-lg flex flex-col items-center text-center">
+                <div class="w-16 h-16 rounded-2xl bg-amber-50 flex items-center justify-center mb-4">
+                    <i class="ph-fill ph-crown text-3xl text-amber-500"></i>
+                </div>
+                <span class="font-lalezar text-2xl mb-1">۱۰۰٪ عربیکا</span>
+                <span class="text-[10px] uppercase tracking-widest opacity-50">Royal Discovery</span>
+            </div>
+        </div>
+
+        <div id="main-content" class="grid grid-cols-1 lg:grid-cols-12 gap-8 content-enter">
+            
+            <!-- Left Side: Story & Strategy -->
+            <div class="lg:col-span-8 space-y-8">
+                <div class="bg-white rounded-[3rem] p-10 shadow-xl relative overflow-hidden">
+                    <div id="accent-bg" class="absolute -top-24 -right-24 w-64 h-64 opacity-5 rounded-full blur-3xl transition-all duration-1000"></div>
+                    
+                    <div class="flex items-center gap-6 mb-10">
+                        <div id="icon-container" class="w-20 h-20 rounded-[1.5rem] flex items-center justify-center text-4xl shadow-2xl transition-all duration-700">
+                            <i class="ph-fill ph-feather"></i>
+                        </div>
+                        <div>
+                            <h2 class="text-xs font-bold text-gray-400 uppercase tracking-widest mb-1">Shahnameh Concept</h2>
+                            <h3 id="story-title" class="text-4xl font-lalezar text-[#1A120D]">نبرد رستم و دیو سپید</h3>
+                        </div>
+                    </div>
+
+                    <div class="mb-10 relative">
+                        <div class="absolute -right-4 top-0 bottom-0 w-1 bg-gradient-to-b from-[#D4AF37] to-transparent rounded-full"></div>
+                        <p id="poem" class="text-3xl font-bold text-gray-800 leading-relaxed mb-6 pr-6 italic">
+                            "ز نیرو بود مرد را راستی"
+                        </p>
+                        <p id="story-desc" class="text-xl leading-relaxed text-gray-600 text-justify pr-6">
+                            توضیحات مربوط به استراتژی محتوایی محصول در اینجا قرار می‌گیرد.
+                        </p>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="p-8 rounded-[2rem] bg-gray-50 border border-gray-100 group transition-all">
+                            <h4 class="font-bold flex items-center gap-3 text-gray-900 mb-4 text-lg">
+                                <i class="ph-bold ph-users-three text-[#D4AF37]"></i> روانشناسی مخاطب
+                            </h4>
+                            <p id="audience-desc" class="text-gray-600 leading-relaxed italic text-sm">مخاطبانی که به دنبال قدرت و بیداری مطلق هستند.</p>
+                        </div>
+                        <div class="p-8 rounded-[2rem] bg-gray-50 border border-gray-100">
+                            <h4 class="font-bold flex items-center gap-3 text-gray-900 mb-4 text-lg">
+                                <i class="ph-bold ph-sketch-logo text-[#D4AF37]"></i> استراتژی بصری
+                            </h4>
+                            <p id="illustration-elements" class="text-gray-600 leading-relaxed text-sm"></p>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-8 flex justify-end">
+                        <span class="text-[10px] text-gray-300 font-bold tracking-tighter uppercase">Conceptual Design by Ali Khodakarami</span>
+                    </div>
+                </div>
+
+                <div class="bg-[#1A120D] text-white rounded-[3rem] p-10 shadow-2xl relative overflow-hidden group">
+                    <div class="absolute -left-10 -bottom-10 opacity-5 transition-transform duration-1000 group-hover:scale-110">
+                        <i class="ph ph-brand-abstract text-[15rem]"></i>
+                    </div>
+                    <div class="relative z-10">
+                        <h3 class="text-2xl font-lalezar text-[#D4AF37] mb-8 flex items-center gap-4">
+                            <i class="ph-bold ph-paint-brush"></i> جزئیات فنی چاپ و تولید
+                        </h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+                            <div class="space-y-6">
+                                <div>
+                                    <span class="text-[10px] font-bold text-gray-500 uppercase tracking-widest block mb-3">پالت رنگی پیشنهادی</span>
+                                    <div id="color-palette" class="flex gap-3"></div>
+                                </div>
+                                <div class="p-6 bg-white/5 rounded-2xl border border-white/10">
+                                    <span class="text-[10px] font-bold text-[#D4AF37] uppercase tracking-widest block mb-2">متریال بدنه پاکت</span>
+                                    <p id="print-tech" class="text-sm text-gray-300 font-light leading-relaxed"></p>
+                                </div>
+                            </div>
+                            <div class="flex flex-col justify-center items-center p-6 bg-gradient-to-br from-white/5 to-transparent rounded-[2rem] border border-white/10">
+                                <i class="ph ph-coffee text-4xl text-[#D4AF37] mb-4"></i>
+                                <span class="text-[10px] text-gray-500 uppercase mb-2">Brewing Method</span>
+                                <p id="brew-desc" class="text-center text-sm font-bold"></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Side: Metrics -->
+            <div class="lg:col-span-4 space-y-8">
+                <!-- Sensory Radar -->
+                <div class="bg-white rounded-[3rem] p-8 shadow-xl border border-gray-50">
+                    <h4 class="text-center text-xs font-black mb-8 uppercase tracking-widest text-gray-400">Sensory Profile Mapping</h4>
+                    <div class="chart-container">
+                        <canvas id="radarChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Tasting Tags -->
+                <div class="bg-white rounded-[2.5rem] p-8 shadow-xl border border-gray-50">
+                    <h4 class="font-bold mb-6 flex items-center gap-3 text-sm">
+                        <i class="ph ph-atom text-[#D4AF37]"></i> طعم‌یا‌دهای کلیدی
+                    </h4>
+                    <div id="tasting-notes" class="flex flex-wrap gap-2"></div>
+                </div>
+
+                <!-- Roast Level -->
+                <div class="bg-white rounded-[2.5rem] p-8 shadow-xl border border-gray-50">
+                    <h4 class="font-bold mb-6 flex items-center gap-3 text-sm uppercase tracking-widest">
+                        <i class="ph ph-fire text-[#D4AF37]"></i> Roast Intensity
+                    </h4>
+                    <div class="h-2 bg-gray-100 rounded-full overflow-hidden flex">
+                        <div id="roast-bar" class="h-full bg-[#3E2723] transition-all duration-1000 ease-out" style="width: 0%"></div>
+                    </div>
+                    <div class="flex justify-between text-[10px] mt-3 text-gray-400 font-black uppercase">
+                        <span>Light</span>
+                        <span>Medium</span>
+                        <span>Dark</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="bg-white border-t border-gray-100 py-10">
+        <div class="container mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-4">
+            <p class="text-xs text-gray-400 font-medium">پروژه تحقیقاتی برندینگ کاف‌کافی</p>
+            <p class="text-sm font-black text-gray-800 tracking-tighter">Strategic Lead: Ali Khodakarami</p>
+        </div>
+    </footer>
+
+    <script>
+        const coffeeData = {
+            'robusta100': {
+                title: '۱۰۰٪ روبوستا',
+                icon: 'ph-fill ph-lightning',
+                themeColor: '#B91C1C',
+                story: 'نبرد رستم و دیو سپید',
+                poem: 'ز نیرو بود مرد را راستی / ز سستی کژی زاید و کاستی',
+                desc: 'این لاین نماد خالص قدرت فیزیکی و بیداری است. در نبرد خوان هفتم، رستم باید در تاریکی مطلق غار با دیو سپید بجنگد. این قهوه همان "نور بیداری" است که در اوج خستگی، ذهن را هوشیار می‌کند.',
+                audience: 'مردان و زنان عمل؛ ورزشکاران و کسانی که با خستگی فیزیکی مبارزه می‌کنند.',
+                brew: 'Espresso / Turkish Coffee',
+                notes: ['شکلات تلخ ۹۰٪', 'تنباکو', 'نت خاکی', 'کافئین بالا'],
+                colors: ['#111111', '#B91C1C', '#450A0A', '#7F1D1D'],
+                print: 'پاکت مشکی مات مخملی با فویل‌کوب قرمز متالیک. تکسچر زبر.',
+                illus: 'خطوط شکسته، نماد گرز گاوسر و شاخ‌های دیو سپید به صورت آبستره.',
+                chart: [100, 15, 95, 98, 5],
+                roast: 90
+            },
+            'robusta70': {
+                title: '۷۰٪ روبوستا / ۳۰٪ عربیکا',
+                icon: 'ph-fill ph-shield-checkered',
+                themeColor: '#7C2D12',
+                story: 'اسفندیار رویین‌تن',
+                poem: 'چنین گفت با رستم اسفندیار / که ای نامور گرد پیروزگر',
+                desc: 'ترکیب ۷۰/۳۰ نمایانگر یک سد دفاعی محکم در برابر خواب است که با ظرافت عربیکا، هدفی دقیق را دنبال می‌کند. قهوه‌ای برای "استقامتِ با فکر".',
+                audience: 'مدیران و دانشجویانی که نیاز به تمرکز طولانی مدت (Deep Work) دارند.',
+                brew: 'Moka Pot / French Press',
+                notes: ['فندق بو داده', 'کارامل تیره', 'ادویه قهوه‌ای'],
+                colors: ['#451A03', '#7C2D12', '#B45309', '#F59E0B'],
+                print: 'کاغذ کرافت سنگین با جزئیات مسی و برنزی. چاپ سیلک.',
+                illus: 'نقوش زره و کلاه‌خود اسفندیار، خطوط موازی و منظم که حس استواری می‌دهند.',
+                chart: [80, 45, 85, 80, 30],
+                roast: 75
+            },
+            'blend5050': {
+                title: '۵۰/۵۰ متوازن',
+                icon: 'ph-fill ph-scales',
+                themeColor: '#064E3B',
+                story: 'زال و رودابه',
+                poem: 'دل زال یکباره دیوانه شد / خرد دور شد عشق بیگانه شد',
+                desc: 'داستان زال و رودابه پیوند دو تبار متفاوت برای خلق بزرگترین پهلوان است. در این لاین، قدرت و عطر در توازنی کامل قرار دارند؛ یک تجربه هارمونیک.',
+                audience: 'مصرف‌کنندگان روزمره و کافه‌گردها که به دنبال لذت و آرامش هستند.',
+                brew: 'Chemex / V60',
+                notes: ['شکلات شیری', 'مرکبات ملایم', 'شیرینی کاراملی'],
+                colors: ['#064E3B', '#10B981', '#FCD34D', '#ECFDF5'],
+                print: 'سبز زمردی مات با طلاکوب ظریف. بافت کاغذ کتان.',
+                illus: 'موهای بلند رودابه، سیمرغ و نقوش اسلیمی که نشان‌دهنده درهم‌تنیدگی است.',
+                chart: [60, 70, 65, 55, 60],
+                roast: 55
+            },
+            'arabica100': {
+                title: '۱۰۰٪ عربیکا',
+                icon: 'ph-fill ph-crown',
+                themeColor: '#92400E',
+                story: 'جمشید و جام جهان‌بین',
+                poem: 'منم گفت با فره ایزدی / همم پادشاهی و هم موبدی',
+                desc: 'جام جم نماد کشف رازها و اشراف بر جهان است. نوشیدن این قهوه یعنی کشف لایه‌های پنهان عطر میوه‌ها و گل‌ها؛ جامی برای شهود.',
+                audience: 'قهوه‌نوش‌های تخصصی و هنرمندان که به دنبال پیچیدگی طعمی هستند.',
+                brew: 'Cold Drip / Syphon',
+                notes: ['گل یاس', 'تمشک وحشی', 'عسل و مرکبات'],
+                colors: ['#FFFBEB', '#92400E', '#D97706', '#FBBF24'],
+                print: 'پاکت سفید صدفی با UV موضعی بر روی نقوش سنتی. ظریف و لوکس.',
+                illus: 'تصویر انتزاعی از یک جام درخشان و تشعشعات نور به صورت مینیمال.',
+                chart: [25, 100, 45, 20, 95],
+                roast: 35
+            }
+        };
+
+        let radarChartInstance = null;
+
+        function initChart(data) {
+            const ctx = document.getElementById('radarChart').getContext('2d');
+            if (radarChartInstance) radarChartInstance.destroy();
+
+            radarChartInstance = new Chart(ctx, {
+                type: 'radar',
+                data: {
+                    labels: ['کافئین', 'آروما', 'بادی', 'تلخی', 'اسیدیته'],
+                    datasets: [{
+                        data: data,
+                        backgroundColor: 'rgba(212, 175, 55, 0.15)',
+                        borderColor: '#D4AF37',
+                        pointBackgroundColor: '#1A120D',
+                        borderWidth: 2,
+                        pointRadius: 3
+                    }]
+                },
+                options: {
+                    scales: {
+                        r: {
+                            min: 0,
+                            max: 100,
+                            ticks: { display: false },
+                            grid: { color: 'rgba(0,0,0,0.03)' },
+                            pointLabels: { font: { family: 'Vazirmatn', size: 10 } }
+                        }
+                    },
+                    plugins: { legend: { display: false } },
+                    animation: { duration: 1500, easing: 'easeOutQuart' }
+                }
+            });
+        }
+
+        function selectBlend(key) {
+            // Card visual update
+            document.querySelectorAll('.blend-card').forEach(c => c.classList.remove('active'));
+            document.getElementById('card-' + key).classList.add('active');
+
+            const item = coffeeData[key];
+            const content = document.getElementById('main-content');
+            
+            // Start exit animation
+            content.classList.remove('content-enter');
+            content.classList.add('content-exit');
+
+            setTimeout(() => {
+                // Update text content
+                document.getElementById('story-title').innerText = item.story;
+                document.getElementById('poem').innerText = `"${item.poem}"`;
+                document.getElementById('story-desc').innerText = item.desc;
+                document.getElementById('audience-desc').innerText = item.audience;
+                document.getElementById('brew-desc').innerText = item.brew;
+                document.getElementById('print-tech').innerText = item.print;
+                document.getElementById('illustration-elements').innerText = item.illus;
+                
+                // Colors & Icons
+                const iconContainer = document.getElementById('icon-container');
+                iconContainer.style.backgroundColor = item.themeColor;
+                iconContainer.style.color = 'white';
+                iconContainer.innerHTML = `<i class="${item.icon}"></i>`;
+                document.getElementById('accent-bg').style.backgroundColor = item.themeColor;
+
+                // Update UI elements
+                document.getElementById('roast-bar').style.width = item.roast + '%';
+                
+                // Update Tasting Notes with staggered entry
+                const notesContainer = document.getElementById('tasting-notes');
+                notesContainer.innerHTML = '';
+                item.notes.forEach((n, i) => {
+                    const span = document.createElement('span');
+                    span.className = 'bg-gray-50 text-gray-700 text-[10px] font-bold px-4 py-2 rounded-full border border-gray-100 shadow-sm';
+                    span.innerText = n;
+                    notesContainer.appendChild(span);
+                });
+
+                // Update Palette
+                const paletteContainer = document.getElementById('color-palette');
+                paletteContainer.innerHTML = '';
+                item.colors.forEach(c => {
+                    const div = document.createElement('div');
+                    div.className = 'w-10 h-10 rounded-xl shadow-inner border border-white/10 hover:scale-110 transition-transform';
+                    div.style.backgroundColor = c;
+                    paletteContainer.appendChild(div);
+                });
+
+                initChart(item.chart);
+
+                // Start enter animation
+                content.classList.remove('content-exit');
+                content.classList.add('content-enter');
+            }, 400);
+        }
+
+        window.onload = () => {
+            selectBlend('robusta100');
+        };
+    </script>
+</body>
+</html>
